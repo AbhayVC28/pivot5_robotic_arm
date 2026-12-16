@@ -1,0 +1,3540 @@
+{
+ "generator_note": "Exported from the live Fusion design; edit densities or servo data here, then run build_pivot5_urdf.py",
+ "source": {
+  "fusion_document": "PIVOT 5 - MG90S desktop arm",
+  "fusion_version": "2707.1.23",
+  "exported": "2026-12-14",
+  "geometry": "component-space (zero-pose) bodies; current Fusion pose and base orientation ignored",
+  "key_parameters_mm": {
+   "link1_len": 80.0,
+   "link2_len": 76.0,
+   "wrist_len": 66.0,
+   "fit_clearance": 0.3,
+   "wall_thick": 3.2,
+   "gear_pitch": 26.3,
+   "claw_reach": 43.0,
+   "pad_gap": 1.0
+  }
+ },
+ "densities_kg_m3": {
+  "pla": 1240.0,
+  "nylon": 1140.0,
+  "steel": 7850.0,
+  "brass": 8500.0
+ },
+ "lumped_masses_kg": {
+  "servo": 0.0134,
+  "esp32": 0.01
+ },
+ "servo": {
+  "effort_nm": 0.1765,
+  "velocity_rad_s": 10.472,
+  "note": "TowerPro MG90S 4.8 V: 1.8 kgf cm stall, 0.10 s/60 deg no-load"
+ },
+ "materials": {
+  "pivot5_black": [
+   0.2431,
+   0.2706,
+   0.3098,
+   1.0
+  ],
+  "pivot5_brass": [
+   0.8078,
+   0.5843,
+   0.2549,
+   1.0
+  ],
+  "pivot5_silver": [
+   0.6196,
+   0.6706,
+   0.7216,
+   1.0
+  ],
+  "pivot5_saffron": [
+   0.9961,
+   0.6353,
+   0.1922,
+   1.0
+  ],
+  "pivot5_navy": [
+   0.2275,
+   0.4824,
+   0.6078,
+   1.0
+  ],
+  "pivot5_pearl": [
+   0.9098,
+   0.9333,
+   0.9294,
+   1.0
+  ],
+  "pivot5_ink": [
+   0.3098,
+   0.4078,
+   0.5059,
+   1.0
+  ],
+  "pivot5_pcb": [
+   0.1412,
+   0.4353,
+   0.4078,
+   1.0
+  ]
+ },
+ "frames_mm": {
+  "base_link": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "turntable_link": [
+   -0.0,
+   -0.0,
+   47.9
+  ],
+  "upper_arm_link": [
+   0.0,
+   -0.0,
+   84.9
+  ],
+  "forearm_link": [
+   -0.0,
+   -0.0,
+   164.9
+  ],
+  "wrist_pitch_link": [
+   76.0,
+   -0.0,
+   164.9
+  ],
+  "wrist_roll_link": [
+   134.8,
+   -0.0,
+   164.9
+  ],
+  "tool_flange_link": [
+   142.0,
+   0.0,
+   164.9
+  ],
+  "gripper_base_link": [
+   142.0,
+   0.0,
+   164.9
+  ],
+  "claw_a_link": [
+   171.5,
+   -12.2,
+   178.05
+  ],
+  "claw_b_link": [
+   171.5,
+   -12.2,
+   151.75
+  ],
+  "world": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grasp_frame": [
+   210.0,
+   0.0,
+   164.9
+  ]
+ },
+ "joints": [
+  {
+   "name": "world_to_base",
+   "type": "fixed",
+   "parent": "world",
+   "child": "base_link"
+  },
+  {
+   "name": "base_yaw_joint",
+   "type": "revolute",
+   "parent": "base_link",
+   "child": "turntable_link",
+   "fusion_joint": "J1  Base yaw",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -65.0,
+    65.0
+   ],
+   "damping": 0.02
+  },
+  {
+   "name": "shoulder_pitch_joint",
+   "type": "revolute",
+   "parent": "turntable_link",
+   "child": "upper_arm_link",
+   "fusion_joint": "J2  Shoulder pitch",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -8.0,
+    55.0
+   ],
+   "damping": 0.02
+  },
+  {
+   "name": "elbow_pitch_joint",
+   "type": "revolute",
+   "parent": "upper_arm_link",
+   "child": "forearm_link",
+   "fusion_joint": "J3  Elbow pitch",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -5.0,
+    80.0
+   ],
+   "damping": 0.02
+  },
+  {
+   "name": "wrist_pitch_joint",
+   "type": "revolute",
+   "parent": "forearm_link",
+   "child": "wrist_pitch_link",
+   "fusion_joint": "J4  Wrist pitch",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -60.0,
+    60.0
+   ],
+   "damping": 0.011
+  },
+  {
+   "name": "wrist_roll_joint",
+   "type": "revolute",
+   "parent": "wrist_pitch_link",
+   "child": "wrist_roll_link",
+   "fusion_joint": "J5  Tool roll",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -80.0,
+    80.0
+   ],
+   "damping": 0.00031
+  },
+  {
+   "name": "tool_flange_joint",
+   "type": "fixed",
+   "parent": "wrist_roll_link",
+   "child": "tool_flange_link",
+   "fusion_joint": "J6  Rigid tool adapter (no extra DOF)"
+  },
+  {
+   "name": "gripper_mount_joint",
+   "type": "fixed",
+   "parent": "tool_flange_link",
+   "child": "gripper_base_link",
+   "fusion_joint": "Tool  Four M3 through flange"
+  },
+  {
+   "name": "claw_a_joint",
+   "type": "revolute",
+   "parent": "gripper_base_link",
+   "child": "claw_a_link",
+   "fusion_joint": "Claw A - DRIVE HERE",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limits_deg": [
+    0.0,
+    30.0
+   ],
+   "damping": 6.7e-05
+  },
+  {
+   "name": "claw_b_joint",
+   "type": "revolute",
+   "parent": "gripper_base_link",
+   "child": "claw_b_link",
+   "fusion_joint": "Claw B - geared follower",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -30.0,
+    0.0
+   ],
+   "damping": 6.6e-05,
+   "mimic": {
+    "joint": "claw_a_joint",
+    "multiplier": -1.0,
+    "offset": 0.0
+   }
+  },
+  {
+   "name": "grasp_frame_joint",
+   "type": "fixed",
+   "parent": "gripper_base_link",
+   "child": "grasp_frame"
+  }
+ ],
+ "links": {
+  "base_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/base_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/base_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/base_link_ink.stl",
+     "material": "pivot5_ink"
+    },
+    {
+     "mesh": "meshes/visual/base_link_navy.stl",
+     "material": "pivot5_navy"
+    },
+    {
+     "mesh": "meshes/visual/base_link_pcb.stl",
+     "material": "pivot5_pcb"
+    },
+    {
+     "mesh": "meshes/visual/base_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/base_link_p01.stl"
+    },
+    {
+     "mesh": "meshes/collision/base_link_p02.stl"
+    }
+   ],
+   "classic_material": "pivot5_ink"
+  },
+  "turntable_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/turntable_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/turntable_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/turntable_link_saffron.stl",
+     "material": "pivot5_saffron"
+    },
+    {
+     "mesh": "meshes/visual/turntable_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/turntable_link_servo.stl"
+    },
+    {
+     "mesh": "meshes/collision/turntable_link_p03_disk.stl"
+    },
+    {
+     "mesh": "meshes/collision/turntable_link_p03_cradle.stl"
+    }
+   ],
+   "classic_material": "pivot5_saffron"
+  },
+  "upper_arm_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/upper_arm_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/upper_arm_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/upper_arm_link_navy.stl",
+     "material": "pivot5_navy"
+    },
+    {
+     "mesh": "meshes/visual/upper_arm_link_pearl.stl",
+     "material": "pivot5_pearl"
+    },
+    {
+     "mesh": "meshes/visual/upper_arm_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/upper_arm_link_p04.stl"
+    },
+    {
+     "mesh": "meshes/collision/upper_arm_link_p05.stl"
+    },
+    {
+     "mesh": "meshes/collision/upper_arm_link_p06.stl"
+    },
+    {
+     "mesh": "meshes/collision/upper_arm_link_servo.stl"
+    }
+   ],
+   "classic_material": "pivot5_navy"
+  },
+  "forearm_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/forearm_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/forearm_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/forearm_link_navy.stl",
+     "material": "pivot5_navy"
+    },
+    {
+     "mesh": "meshes/visual/forearm_link_pearl.stl",
+     "material": "pivot5_pearl"
+    },
+    {
+     "mesh": "meshes/visual/forearm_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/forearm_link_p07.stl"
+    },
+    {
+     "mesh": "meshes/collision/forearm_link_p08.stl"
+    },
+    {
+     "mesh": "meshes/collision/forearm_link_p09.stl"
+    },
+    {
+     "mesh": "meshes/collision/forearm_link_servo.stl"
+    }
+   ],
+   "classic_material": "pivot5_navy"
+  },
+  "wrist_pitch_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/wrist_pitch_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/wrist_pitch_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/wrist_pitch_link_navy.stl",
+     "material": "pivot5_navy"
+    },
+    {
+     "mesh": "meshes/visual/wrist_pitch_link_saffron.stl",
+     "material": "pivot5_saffron"
+    },
+    {
+     "mesh": "meshes/visual/wrist_pitch_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/wrist_pitch_link_p10.stl"
+    },
+    {
+     "mesh": "meshes/collision/wrist_pitch_link_p11.stl"
+    },
+    {
+     "mesh": "meshes/collision/wrist_pitch_link_p12.stl"
+    },
+    {
+     "mesh": "meshes/collision/wrist_pitch_link_servo.stl"
+    }
+   ],
+   "classic_material": "pivot5_saffron"
+  },
+  "wrist_roll_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/wrist_roll_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/wrist_roll_link_saffron.stl",
+     "material": "pivot5_saffron"
+    },
+    {
+     "mesh": "meshes/visual/wrist_roll_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/wrist_roll_link_p13.stl"
+    }
+   ],
+   "classic_material": "pivot5_saffron"
+  },
+  "tool_flange_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/tool_flange_link_ink.stl",
+     "material": "pivot5_ink"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/tool_flange_link_p14.stl"
+    }
+   ],
+   "classic_material": "pivot5_ink"
+  },
+  "gripper_base_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/gripper_base_link_black.stl",
+     "material": "pivot5_black"
+    },
+    {
+     "mesh": "meshes/visual/gripper_base_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/gripper_base_link_ink.stl",
+     "material": "pivot5_ink"
+    },
+    {
+     "mesh": "meshes/visual/gripper_base_link_navy.stl",
+     "material": "pivot5_navy"
+    },
+    {
+     "mesh": "meshes/visual/gripper_base_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "mesh": "meshes/collision/gripper_base_link_p19.stl"
+    },
+    {
+     "mesh": "meshes/collision/gripper_base_link_servo.stl"
+    },
+    {
+     "mesh": "meshes/collision/gripper_base_link_p15_plate.stl"
+    },
+    {
+     "mesh": "meshes/collision/gripper_base_link_p15_web.stl"
+    },
+    {
+     "mesh": "meshes/collision/gripper_base_link_p18_plate.stl"
+    },
+    {
+     "cylinder": {
+      "radius": 0.00475,
+      "length": 0.016800000000000002
+     },
+     "xyz": [
+      0.010000000000000028,
+      -0.008400000000000001,
+      0.0
+     ],
+     "rpy": [
+      1.5707963267948966,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "classic_material": "pivot5_navy"
+  },
+  "claw_a_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/claw_a_link_brass.stl",
+     "material": "pivot5_brass"
+    },
+    {
+     "mesh": "meshes/visual/claw_a_link_saffron.stl",
+     "material": "pivot5_saffron"
+    },
+    {
+     "mesh": "meshes/visual/claw_a_link_silver.stl",
+     "material": "pivot5_silver"
+    }
+   ],
+   "collision": [
+    {
+     "cylinder": {
+      "radius": 0.013,
+      "length": 0.0044
+     },
+     "xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rpy": [
+      1.5707963267948966,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "mesh": "meshes/collision/claw_a_link_finger_root.stl"
+    },
+    {
+     "mesh": "meshes/collision/claw_a_link_finger_bend.stl"
+    },
+    {
+     "mesh": "meshes/collision/claw_a_link_finger_beam.stl"
+    },
+    {
+     "box": {
+      "size": [
+       0.009,
+       0.0249,
+       0.0055
+      ]
+     },
+     "xyz": [
+      0.03849999999999997,
+      0.01025,
+      -0.009900000000000034
+     ],
+     "rpy": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "classic_material": "pivot5_saffron"
+  },
+  "claw_b_link": {
+   "visual": [
+    {
+     "mesh": "meshes/visual/claw_b_link_pearl.stl",
+     "material": "pivot5_pearl"
+    }
+   ],
+   "collision": [
+    {
+     "cylinder": {
+      "radius": 0.013,
+      "length": 0.0044
+     },
+     "xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rpy": [
+      1.5707963267948966,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "mesh": "meshes/collision/claw_b_link_finger_root.stl"
+    },
+    {
+     "mesh": "meshes/collision/claw_b_link_finger_bend.stl"
+    },
+    {
+     "mesh": "meshes/collision/claw_b_link_finger_beam.stl"
+    },
+    {
+     "box": {
+      "size": [
+       0.009,
+       0.0249,
+       0.0055
+      ]
+     },
+     "xyz": [
+      0.03849999999999997,
+      0.01025,
+      0.009899999999999977
+     ],
+     "rpy": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "classic_material": "pivot5_pearl"
+  }
+ },
+ "bodies": [
+  {
+   "link": "turntable_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J2",
+   "material": "servo",
+   "volume_mm3": 6977.4516,
+   "centroid_mm": [
+    0.0,
+    -1.303085,
+    79.590256
+   ],
+   "unit_inertia_mm5": [
+    679483.295,
+    416241.63,
+    434457.151,
+    2.52547352e-12,
+    -1.29543811e-10,
+    16357.2504
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J2",
+   "material": "servo",
+   "volume_mm3": 50.066579,
+   "centroid_mm": [
+    0.0,
+    -16.125,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    105.354888,
+    156.450125,
+    105.354859,
+    4.65600244e-13,
+    -2.31728892e-12,
+    -3.49245965e-10
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_J1",
+   "material": "nylon",
+   "volume_mm3": 211.146713,
+   "centroid_mm": [
+    0.0,
+    0.0,
+    46.641946
+   ],
+   "unit_inertia_mm5": [
+    910.829519,
+    5616.97256,
+    6183.29019,
+    7.20016639e-13,
+    1.81775257e-10,
+    5.71463583e-12
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_J1",
+   "material": "steel",
+   "volume_mm3": 29.450936,
+   "centroid_mm": [
+    0.0,
+    0.0,
+    48.650002
+   ],
+   "unit_inertia_mm5": [
+    51.5368019,
+    51.5368019,
+    92.0295029,
+    -3.67113747e-14,
+    2.75679944e-13,
+    4.19257338e-13
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "REF  Opposite pivot sleeve",
+   "group": "REF_Hardware_J1",
+   "material": "steel",
+   "volume_mm3": 17.714648,
+   "centroid_mm": [
+    0.0,
+    18.9,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    47.6225887,
+    56.9815897,
+    47.6226085,
+    4.30076416e-12,
+    8.80586067e-12,
+    -7.74889486e-10
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "REF  Thrust washer",
+   "group": "REF_Hardware_J1",
+   "material": "steel",
+   "volume_mm3": 15.220243,
+   "centroid_mm": [
+    -0.0,
+    20.949999,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    56.6671791,
+    112.700182,
+    56.66718,
+    -9.76289722e-12,
+    -3.65497789e-11,
+    1.00772013e-09
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 01",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 45.864031,
+   "centroid_mm": [
+    -8.0,
+    -0.0,
+    50.138976
+   ],
+   "unit_inertia_mm5": [
+    446.046197,
+    446.046196,
+    52.8934916,
+    -1.50042941e-13,
+    -1.64904486e-06,
+    5.60205107e-13
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 02",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 45.864031,
+   "centroid_mm": [
+    8.0,
+    0.0,
+    50.138976
+   ],
+   "unit_inertia_mm5": [
+    446.046197,
+    446.046196,
+    52.8934916,
+    1.03028695e-13,
+    1.64897574e-06,
+    1.07549682e-12
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 16.681433,
+   "centroid_mm": [
+    -8.0,
+    -0.0,
+    45.300001
+   ],
+   "unit_inertia_mm5": [
+    26.693945,
+    26.6939387,
+    46.270452,
+    -7.73379065e-14,
+    1.27329258e-11,
+    1.21544877e-13
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 16.681433,
+   "centroid_mm": [
+    8.0,
+    0.0,
+    45.300001
+   ],
+   "unit_inertia_mm5": [
+    26.693945,
+    26.6939387,
+    46.270452,
+    1.0626638e-13,
+    -5.45696821e-12,
+    -1.00912319e-14
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW Brass M3 short - Rear pivot - 01",
+   "group": "Fasteners_Yaw",
+   "material": "brass",
+   "volume_mm3": 23.006599,
+   "centroid_mm": [
+    0.0,
+    15.1,
+    84.900001
+   ],
+   "unit_inertia_mm5": [
+    68.4854717,
+    75.6199919,
+    68.4854801,
+    -1.34409383e-12,
+    -3.09584709e-12,
+    -6.22094376e-10
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW ISO4762 M3x8 - Sleeve retainer - 01",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 120.239373,
+   "centroid_mm": [
+    0.0,
+    20.06306,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63173,
+    326.513904,
+    1386.6317,
+    -0.000112976989,
+    2.32252959e-10,
+    -9.72170674e-05
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 35.367353,
+   "centroid_mm": [
+    0.0,
+    -8.124512,
+    65.6
+   ],
+   "unit_inertia_mm5": [
+    192.98379,
+    46.2115296,
+    192.983802,
+    -8.86868362e-14,
+    2.02741526e-12,
+    -5.92033757e-07
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_Yaw",
+   "material": "steel",
+   "volume_mm3": 35.367353,
+   "centroid_mm": [
+    -0.0,
+    -8.124513,
+    93.2
+   ],
+   "unit_inertia_mm5": [
+    192.983783,
+    46.2115303,
+    192.983796,
+    -3.83750302e-13,
+    -1.95043981e-12,
+    -1.81738687e-05
+   ]
+  },
+  {
+   "link": "turntable_link",
+   "name": "P03  Yaw disk and shoulder cradle",
+   "group": "Joint1_Turntable",
+   "material": "pla",
+   "volume_mm3": 25106.072256,
+   "centroid_mm": [
+    -0.0,
+    1.665326,
+    56.72765
+   ],
+   "unit_inertia_mm5": [
+    9907043.43,
+    9795704.89,
+    11121215.3,
+    1.85753267e-09,
+    -1.21189205e-08,
+    -721030.164
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J3",
+   "material": "servo",
+   "volume_mm3": 6977.452148,
+   "centroid_mm": [
+    -0.0,
+    -1.303086,
+    159.590256
+   ],
+   "unit_inertia_mm5": [
+    679483.46,
+    416241.772,
+    434457.188,
+    -1.72391413e-11,
+    2.17037992e-10,
+    16357.2756
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J3",
+   "material": "servo",
+   "volume_mm3": 50.066571,
+   "centroid_mm": [
+    -0.0,
+    -16.125,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    105.354849,
+    156.450076,
+    105.354841,
+    2.82810534e-12,
+    -2.53750541e-11,
+    -4.07453626e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_J2",
+   "material": "nylon",
+   "volume_mm3": 211.146657,
+   "centroid_mm": [
+    0.0,
+    -17.341945,
+    84.899999
+   ],
+   "unit_inertia_mm5": [
+    910.828427,
+    6183.29153,
+    5616.97419,
+    -1.1925723e-11,
+    1.22121574e-10,
+    -4.34324029e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_J2",
+   "material": "steel",
+   "volume_mm3": 29.450938,
+   "centroid_mm": [
+    -0.0,
+    -19.35,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    51.5368155,
+    92.0295127,
+    51.5367988,
+    5.81154152e-12,
+    -2.84415438e-11,
+    -1.74622983e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "REF  Opposite pivot sleeve",
+   "group": "REF_Hardware_J2",
+   "material": "steel",
+   "volume_mm3": 17.714686,
+   "centroid_mm": [
+    0.0,
+    18.9,
+    164.899998
+   ],
+   "unit_inertia_mm5": [
+    47.6227037,
+    56.9817132,
+    47.6226993,
+    1.20256381e-12,
+    -8.04455844e-12,
+    -7.63975549e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "REF  Thrust washer",
+   "group": "REF_Hardware_J2",
+   "material": "steel",
+   "volume_mm3": 15.220246,
+   "centroid_mm": [
+    0.0,
+    20.949999,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    56.667205,
+    112.700237,
+    56.6672092,
+    1.6815759e-12,
+    4.29433603e-12,
+    4.51109372e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 39.581213,
+   "centroid_mm": [
+    -8.0,
+    -19.670582,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    242.563352,
+    49.7523098,
+    242.563371,
+    3.99920282e-06,
+    -1.56433089e-10,
+    2.94428464e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 39.581213,
+   "centroid_mm": [
+    8.0,
+    -19.670582,
+    84.9
+   ],
+   "unit_inertia_mm5": [
+    242.563352,
+    49.7523098,
+    242.563371,
+    3.89913112e-07,
+    1.41881173e-10,
+    2.94434722e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 16.681363,
+   "centroid_mm": [
+    -8.000001,
+    -16.0,
+    84.899997
+   ],
+   "unit_inertia_mm5": [
+    26.6937409,
+    46.2701889,
+    26.6938246,
+    1.72803993e-11,
+    -4.91127139e-11,
+    -3.63797881e-12
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 16.681367,
+   "centroid_mm": [
+    7.999999,
+    -16.0,
+    84.899997
+   ],
+   "unit_inertia_mm5": [
+    26.6937417,
+    46.2702027,
+    26.693839,
+    8.18545232e-12,
+    -1.01863407e-10,
+    -6.54836185e-11
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW Brass M3 short - Drive heel - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "brass",
+   "volume_mm3": 23.006605,
+   "centroid_mm": [
+    -6.5,
+    -15.4,
+    135.900002
+   ],
+   "unit_inertia_mm5": [
+    68.4855056,
+    75.6200433,
+    68.4854558,
+    1.59161573e-11,
+    -7.27595761e-11,
+    -7.85803422e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW Brass M3 short - Drive heel - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "brass",
+   "volume_mm3": 23.006605,
+   "centroid_mm": [
+    6.5,
+    -15.4,
+    135.900002
+   ],
+   "unit_inertia_mm5": [
+    68.4855056,
+    75.6200433,
+    68.4854558,
+    -4.63842298e-11,
+    -8.36735126e-11,
+    5.16592991e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M3x8 - Drive heel - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 120.23929,
+   "centroid_mm": [
+    -6.5,
+    -19.463058,
+    135.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63034,
+    326.51353,
+    1386.63037,
+    -4.21845289e-06,
+    -1.16415322e-09,
+    9.41412873e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M3x8 - Drive heel - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 120.23929,
+   "centroid_mm": [
+    6.5,
+    -19.463058,
+    135.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63034,
+    326.51353,
+    1386.63037,
+    4.21839832e-06,
+    8.73114914e-11,
+    9.41458275e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW Brass M3 short - Loom heel - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "brass",
+   "volume_mm3": 23.006605,
+   "centroid_mm": [
+    -6.5,
+    15.4,
+    135.900002
+   ],
+   "unit_inertia_mm5": [
+    68.4855056,
+    75.6200433,
+    68.4854558,
+    1.27329258e-11,
+    6.62112143e-10,
+    -3.92901711e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW Brass M3 short - Loom heel - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "brass",
+   "volume_mm3": 23.006605,
+   "centroid_mm": [
+    6.5,
+    15.4,
+    135.900002
+   ],
+   "unit_inertia_mm5": [
+    68.4855056,
+    75.6200433,
+    68.4854558,
+    8.18545232e-12,
+    -3.3469405e-10,
+    2.11002771e-10
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M3x8 - Loom heel - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 120.23929,
+   "centroid_mm": [
+    -6.5,
+    19.463058,
+    135.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63034,
+    326.51353,
+    1386.63037,
+    4.21834375e-06,
+    -2.92493496e-09,
+    -9.41375038e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M3x8 - Loom heel - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 120.23929,
+   "centroid_mm": [
+    6.5,
+    19.463058,
+    135.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63034,
+    326.51353,
+    1386.63037,
+    -4.21844743e-06,
+    3.78349796e-10,
+    -9.41418111e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 35.367361,
+   "centroid_mm": [
+    -0.0,
+    -8.124514,
+    145.6
+   ],
+   "unit_inertia_mm5": [
+    192.983748,
+    46.2115673,
+    192.983758,
+    2.28274991e-13,
+    7.63975552e-12,
+    -6.02262662e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 35.367343,
+   "centroid_mm": [
+    -0.0,
+    -8.124512,
+    173.2
+   ],
+   "unit_inertia_mm5": [
+    192.983677,
+    46.2114458,
+    192.98372,
+    -1.90080144e-13,
+    -1.40341665e-11,
+    3.93211958e-05
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW Brass M3 short - Rear pivot - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "brass",
+   "volume_mm3": 23.006583,
+   "centroid_mm": [
+    -0.0,
+    15.1,
+    164.900002
+   ],
+   "unit_inertia_mm5": [
+    68.4854039,
+    75.6199371,
+    68.4854515,
+    1.90577467e-12,
+    1.32196438e-11,
+    -1.22963684e-09
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "HW ISO4762 M3x8 - Sleeve retainer - 01",
+   "group": "Fasteners_UpperArm",
+   "material": "steel",
+   "volume_mm3": 120.239365,
+   "centroid_mm": [
+    0.0,
+    20.06306,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63158,
+    326.513904,
+    1386.63158,
+    -0.000112976992,
+    1.44254243e-10,
+    -0.000336658384
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "P04  J3 carrier",
+   "group": "Link2_UpperArm",
+   "material": "pla",
+   "volume_mm3": 12353.052541,
+   "centroid_mm": [
+    -0.0,
+    2.250888,
+    146.7682
+   ],
+   "unit_inertia_mm5": [
+    3518494.71,
+    3023772.66,
+    2292422.37,
+    -3.42541229e-10,
+    -1.32449787e-08,
+    -478796.277
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "P05  Drive cheek",
+   "group": "Link2_UpperArm",
+   "material": "pla",
+   "volume_mm3": 3361.930303,
+   "centroid_mm": [
+    0.0,
+    -19.125817,
+    106.979782
+   ],
+   "unit_inertia_mm5": [
+    1485401.52,
+    1640748.61,
+    160752.752,
+    -1.28819332e-10,
+    2.89080627e-10,
+    -9339.54242
+   ]
+  },
+  {
+   "link": "upper_arm_link",
+   "name": "P06  Loom cheek",
+   "group": "Link2_UpperArm",
+   "material": "pla",
+   "volume_mm3": 4098.951549,
+   "centroid_mm": [
+    -0.0,
+    18.915691,
+    104.175209
+   ],
+   "unit_inertia_mm5": [
+    1692455.33,
+    1863590.92,
+    177842.475,
+    -1.55032868e-10,
+    -1.25415184e-09,
+    5088.52632
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J4",
+   "material": "servo",
+   "volume_mm3": 6977.447686,
+   "centroid_mm": [
+    70.690252,
+    -1.303086,
+    164.900001
+   ],
+   "unit_inertia_mm5": [
+    434456.874,
+    416241.225,
+    679482.813,
+    16357.3064,
+    0.0014025569,
+    -0.0031499071
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J4",
+   "material": "servo",
+   "volume_mm3": 50.066581,
+   "centroid_mm": [
+    76.0,
+    -16.125,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    105.354877,
+    156.450141,
+    105.354889,
+    3.85625754e-10,
+    -7.4505806e-09,
+    4.94765118e-10
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_J3",
+   "material": "nylon",
+   "volume_mm3": 211.146742,
+   "centroid_mm": [
+    0.0,
+    -17.341946,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    5616.97634,
+    6183.29432,
+    910.829139,
+    -3.15738929e-12,
+    2.82757211e-11,
+    8.41419678e-05
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_J3",
+   "material": "steel",
+   "volume_mm3": 29.450933,
+   "centroid_mm": [
+    0.0,
+    -19.35,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    51.5367941,
+    92.0294839,
+    51.5367897,
+    -1.83830471e-12,
+    2.0921337e-11,
+    1.03318598e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "REF  Opposite pivot sleeve",
+   "group": "REF_Hardware_J3",
+   "material": "steel",
+   "volume_mm3": 17.714686,
+   "centroid_mm": [
+    76.0,
+    18.9,
+    164.899998
+   ],
+   "unit_inertia_mm5": [
+    47.6227091,
+    56.9817129,
+    47.6226922,
+    -7.82165444e-10,
+    1.16415322e-09,
+    -1.73167791e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "REF  Thrust washer",
+   "group": "REF_Hardware_J3",
+   "material": "steel",
+   "volume_mm3": 15.220245,
+   "centroid_mm": [
+    76.0,
+    20.949999,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    56.6672039,
+    112.700214,
+    56.6671867,
+    5.45696821e-11,
+    7.01402314e-09,
+    1.92812877e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 39.581221,
+   "centroid_mm": [
+    0.0,
+    -19.670583,
+    156.9
+   ],
+   "unit_inertia_mm5": [
+    242.563395,
+    49.7523568,
+    242.563396,
+    -6.05091801e-12,
+    4.35705994e-11,
+    5.85485395e-05
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 02",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 39.581218,
+   "centroid_mm": [
+    0.0,
+    -19.670584,
+    172.900001
+   ],
+   "unit_inertia_mm5": [
+    242.563368,
+    49.7523701,
+    242.563363,
+    7.43537095e-13,
+    8.63463406e-12,
+    -1.41775236e-05
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 16.681471,
+   "centroid_mm": [
+    -0.0,
+    -16.0,
+    156.900002
+   ],
+   "unit_inertia_mm5": [
+    26.6941348,
+    46.2706634,
+    26.6939512,
+    5.02420219e-13,
+    -8.68155709e-12,
+    -3.3469405e-10
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 16.681469,
+   "centroid_mm": [
+    0.0,
+    -16.0,
+    172.900002
+   ],
+   "unit_inertia_mm5": [
+    26.6941361,
+    46.2706612,
+    26.6939468,
+    4.21648041e-13,
+    -3.84551036e-12,
+    -2.32830644e-10
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW Brass M3 short - Drive heel - 01",
+   "group": "Fasteners_Forearm",
+   "material": "brass",
+   "volume_mm3": 23.006583,
+   "centroid_mm": [
+    46.999999,
+    -15.4,
+    158.4
+   ],
+   "unit_inertia_mm5": [
+    68.4853841,
+    75.6199438,
+    68.4854172,
+    -1.67347025e-10,
+    1.94995664e-09,
+    -4.22005542e-10
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW Brass M3 short - Drive heel - 02",
+   "group": "Fasteners_Forearm",
+   "material": "brass",
+   "volume_mm3": 23.006658,
+   "centroid_mm": [
+    46.999999,
+    -15.4,
+    171.400003
+   ],
+   "unit_inertia_mm5": [
+    68.4856777,
+    75.6201922,
+    68.4855734,
+    -2.54658516e-11,
+    -4.86033969e-09,
+    4.08908818e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M3x8 - Drive heel - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 120.239281,
+   "centroid_mm": [
+    47.0,
+    -19.463058,
+    158.400001
+   ],
+   "unit_inertia_mm5": [
+    1386.63023,
+    326.513449,
+    1386.63023,
+    8.96569691e-06,
+    -1.62981451e-09,
+    0.000252178172
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M3x8 - Drive heel - 02",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 120.239368,
+   "centroid_mm": [
+    47.0,
+    -19.463057,
+    171.4
+   ],
+   "unit_inertia_mm5": [
+    1386.63155,
+    326.513752,
+    1386.63133,
+    8.9614623e-06,
+    -1.24564394e-08,
+    0.000364708074
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW Brass M3 short - Loom heel - 01",
+   "group": "Fasteners_Forearm",
+   "material": "brass",
+   "volume_mm3": 23.006583,
+   "centroid_mm": [
+    46.999999,
+    15.4,
+    158.4
+   ],
+   "unit_inertia_mm5": [
+    68.4853841,
+    75.6199438,
+    68.4854172,
+    2.91038305e-11,
+    5.20958565e-09,
+    -6.83940016e-10
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW Brass M3 short - Loom heel - 02",
+   "group": "Fasteners_Forearm",
+   "material": "brass",
+   "volume_mm3": 23.006658,
+   "centroid_mm": [
+    46.999999,
+    15.4,
+    171.400003
+   ],
+   "unit_inertia_mm5": [
+    68.4856777,
+    75.6201921,
+    68.4855734,
+    -1.70985004e-10,
+    -8.06176104e-09,
+    1.39698386e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M3x8 - Loom heel - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 120.239281,
+   "centroid_mm": [
+    47.0,
+    19.463058,
+    158.400001
+   ],
+   "unit_inertia_mm5": [
+    1386.63023,
+    326.513449,
+    1386.63023,
+    -8.96546408e-06,
+    -3.49245965e-10,
+    -0.00025218277
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M3x8 - Loom heel - 02",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 120.239368,
+   "centroid_mm": [
+    47.0,
+    19.463057,
+    171.4
+   ],
+   "unit_inertia_mm5": [
+    1386.63155,
+    326.513752,
+    1386.63133,
+    -8.95948324e-06,
+    6.98491931e-09,
+    -0.000364700682
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 35.367333,
+   "centroid_mm": [
+    56.7,
+    -8.12451,
+    164.899999
+   ],
+   "unit_inertia_mm5": [
+    192.983773,
+    46.2114418,
+    192.983817,
+    -3.3566721e-07,
+    6.92671165e-09,
+    -2.70745077e-05
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 35.367332,
+   "centroid_mm": [
+    84.3,
+    -8.124511,
+    164.899999
+   ],
+   "unit_inertia_mm5": [
+    192.983736,
+    46.2114419,
+    192.983774,
+    1.81757969e-05,
+    -2.05473043e-08,
+    -2.70690289e-05
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW Brass M3 short - Rear pivot - 01",
+   "group": "Fasteners_Forearm",
+   "material": "brass",
+   "volume_mm3": 23.006592,
+   "centroid_mm": [
+    76.0,
+    15.1,
+    164.900002
+   ],
+   "unit_inertia_mm5": [
+    68.485426,
+    75.6199749,
+    68.4854907,
+    -3.6743586e-09,
+    -4.28408384e-08,
+    -5.63886715e-09
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "HW ISO4762 M3x8 - Sleeve retainer - 01",
+   "group": "Fasteners_Forearm",
+   "material": "steel",
+   "volume_mm3": 120.239327,
+   "centroid_mm": [
+    76.0,
+    20.063059,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    1386.63112,
+    326.513756,
+    1386.6311,
+    -3.79947305e-05,
+    -3.11993062e-08,
+    -0.00033667183
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "P07  J4 carrier",
+   "group": "Link3_Forearm",
+   "material": "pla",
+   "volume_mm3": 12353.046768,
+   "centroid_mm": [
+    57.8682,
+    2.250886,
+    164.899988
+   ],
+   "unit_inertia_mm5": [
+    2292421.52,
+    3023771.0,
+    3518493.4,
+    -478796.242,
+    0.266121283,
+    0.23806579
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "P08  Drive cheek",
+   "group": "Link3_Forearm",
+   "material": "pla",
+   "volume_mm3": 3230.090002,
+   "centroid_mm": [
+    20.211192,
+    -19.130952,
+    164.899997
+   ],
+   "unit_inertia_mm5": [
+    155319.515,
+    1398076.84,
+    1247933.63,
+    -8549.14622,
+    0.0480257384,
+    0.00166737661
+   ]
+  },
+  {
+   "link": "forearm_link",
+   "name": "P09  Loom cheek",
+   "group": "Link3_Forearm",
+   "material": "pla",
+   "volume_mm3": 3904.871705,
+   "centroid_mm": [
+    17.427391,
+    18.919546,
+    164.899997
+   ],
+   "unit_inertia_mm5": [
+    172089.798,
+    1580141.36,
+    1414455.88,
+    4578.12752,
+    0.0982198231,
+    0.00141698867
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J5",
+   "material": "servo",
+   "volume_mm3": 6977.446208,
+   "centroid_mm": [
+    117.503083,
+    -0.0,
+    159.590256
+   ],
+   "unit_inertia_mm5": [
+    416241.247,
+    679482.251,
+    434456.359,
+    -1.05964877e-09,
+    -16357.2398,
+    -1.90184379e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J5",
+   "material": "servo",
+   "volume_mm3": 50.066646,
+   "centroid_mm": [
+    132.324989,
+    -0.0,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    156.45031,
+    105.355087,
+    105.35508,
+    -6.83632113e-11,
+    1.39698386e-08,
+    -8.13713486e-11
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_J4",
+   "material": "nylon",
+   "volume_mm3": 211.146806,
+   "centroid_mm": [
+    76.0,
+    -17.341946,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    5616.97924,
+    6183.29754,
+    910.829502,
+    1.45555241e-05,
+    9.77888703e-09,
+    8.4152096e-05
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_J4",
+   "material": "steel",
+   "volume_mm3": 29.450939,
+   "centroid_mm": [
+    76.0,
+    -19.35,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    51.5368087,
+    92.0295222,
+    51.5368157,
+    4.36557457e-11,
+    2.91038305e-10,
+    -8.73114914e-11
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 01",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 39.581221,
+   "centroid_mm": [
+    76.0,
+    -19.670583,
+    156.9
+   ],
+   "unit_inertia_mm5": [
+    242.563395,
+    49.7523623,
+    242.56339,
+    -4.13818634e-06,
+    3.63797881e-08,
+    5.8535792e-05
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M2x6 - Horn bolts - 02",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 39.581218,
+   "centroid_mm": [
+    76.0,
+    -19.670584,
+    172.900001
+   ],
+   "unit_inertia_mm5": [
+    242.563367,
+    49.7523757,
+    242.563358,
+    -4.13368252e-06,
+    -5.76255843e-09,
+    -1.41831115e-05
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 16.68142,
+   "centroid_mm": [
+    76.0,
+    -16.0,
+    156.899998
+   ],
+   "unit_inertia_mm5": [
+    26.6940046,
+    46.2704442,
+    26.6938406,
+    -3.6743586e-10,
+    8.06176104e-09,
+    -1.7680577e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 16.681468,
+   "centroid_mm": [
+    76.0,
+    -16.0,
+    172.900002
+   ],
+   "unit_inertia_mm5": [
+    26.6941351,
+    46.2706599,
+    26.6939461,
+    -1.06956577e-09,
+    1.42899808e-08,
+    -3.01952241e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW Brass M3 short - Wrist feet - 01",
+   "group": "Fasteners_WristPitch",
+   "material": "brass",
+   "volume_mm3": 23.006543,
+   "centroid_mm": [
+    117.899998,
+    13.2,
+    158.4
+   ],
+   "unit_inertia_mm5": [
+    75.6198133,
+    68.4851726,
+    68.485187,
+    -5.09317033e-11,
+    1.26310624e-08,
+    2.25554686e-10
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW Brass M3 short - Wrist feet - 02",
+   "group": "Fasteners_WristPitch",
+   "material": "brass",
+   "volume_mm3": 23.006618,
+   "centroid_mm": [
+    117.899998,
+    -13.2,
+    171.400003
+   ],
+   "unit_inertia_mm5": [
+    75.6200616,
+    68.4854661,
+    68.4853431,
+    1.23691279e-09,
+    1.84518285e-08,
+    4.5838533e-10
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW Brass M3 short - Wrist feet - 03",
+   "group": "Fasteners_WristPitch",
+   "material": "brass",
+   "volume_mm3": 23.006543,
+   "centroid_mm": [
+    117.899998,
+    -13.2,
+    158.4
+   ],
+   "unit_inertia_mm5": [
+    75.6198132,
+    68.4851725,
+    68.485187,
+    -4.29281499e-10,
+    2.78232619e-08,
+    -1.20053301e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW Brass M3 short - Wrist feet - 04",
+   "group": "Fasteners_WristPitch",
+   "material": "brass",
+   "volume_mm3": 23.006618,
+   "centroid_mm": [
+    117.899998,
+    13.2,
+    171.400003
+   ],
+   "unit_inertia_mm5": [
+    75.6200616,
+    68.4854662,
+    68.4853431,
+    -5.38420863e-10,
+    -1.24564394e-08,
+    -7.78527465e-10
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M3x8 - Roll cradle - 01",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 120.239032,
+   "centroid_mm": [
+    121.963056,
+    13.2,
+    158.400001
+   ],
+   "unit_inertia_mm5": [
+    326.512648,
+    1386.62673,
+    1386.62667,
+    1.8221006e-05,
+    -0.000252169091,
+    -1.92085281e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M3x8 - Roll cradle - 02",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 120.239119,
+   "centroid_mm": [
+    121.963055,
+    -13.2,
+    171.4
+   ],
+   "unit_inertia_mm5": [
+    326.512952,
+    1386.62805,
+    1386.62777,
+    -1.82234799e-05,
+    -0.000364743173,
+    2.79396772e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M3x8 - Roll cradle - 03",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 120.239032,
+   "centroid_mm": [
+    121.963056,
+    -13.2,
+    158.400001
+   ],
+   "unit_inertia_mm5": [
+    326.512648,
+    1386.62673,
+    1386.62667,
+    -1.82312797e-05,
+    -0.000252121128,
+    -8.14907253e-10
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M3x8 - Roll cradle - 04",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 120.239119,
+   "centroid_mm": [
+    121.963055,
+    13.2,
+    171.4
+   ],
+   "unit_inertia_mm5": [
+    326.512952,
+    1386.62805,
+    1386.62777,
+    1.82280783e-05,
+    -0.0003646533,
+    -2.21189111e-09
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 35.367338,
+   "centroid_mm": [
+    124.324511,
+    -0.0,
+    145.6
+   ],
+   "unit_inertia_mm5": [
+    46.211537,
+    192.983223,
+    192.983233,
+    -3.51046273e-11,
+    6.02153596e-05,
+    -4.8244904e-11
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_WristPitch",
+   "material": "steel",
+   "volume_mm3": 35.367319,
+   "centroid_mm": [
+    124.324509,
+    -0.0,
+    173.2
+   ],
+   "unit_inertia_mm5": [
+    46.2114155,
+    192.983152,
+    192.983195,
+    -1.07111732e-10,
+    -3.93297523e-05,
+    -1.53534075e-10
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "P10  Wrist drive return",
+   "group": "Joint4_WristPitch",
+   "material": "pla",
+   "volume_mm3": 4620.250146,
+   "centroid_mm": [
+    100.635695,
+    -17.097693,
+    164.899995
+   ],
+   "unit_inertia_mm5": [
+    264874.732,
+    1620834.4,
+    1454462.01,
+    -144990.934,
+    0.154931232,
+    0.0241935998
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "P11  Wrist loom return",
+   "group": "Joint4_WristPitch",
+   "material": "pla",
+   "volume_mm3": 5168.995616,
+   "centroid_mm": [
+    97.915991,
+    17.169341,
+    164.899996
+   ],
+   "unit_inertia_mm5": [
+    280352.518,
+    1918216.19,
+    1736154.54,
+    161136.288,
+    0.220224738,
+    -0.0252265763
+   ]
+  },
+  {
+   "link": "wrist_pitch_link",
+   "name": "P12  Roll cradle and guide",
+   "group": "Joint4_WristPitch",
+   "material": "pla",
+   "volume_mm3": 8175.136833,
+   "centroid_mm": [
+    125.657619,
+    0.0,
+    166.989208
+   ],
+   "unit_inertia_mm5": [
+    3092466.94,
+    1597651.83,
+    1914979.84,
+    1.7211662e-08,
+    -27465.3913,
+    2.47561391e-08
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_J5",
+   "material": "nylon",
+   "volume_mm3": 211.145619,
+   "centroid_mm": [
+    133.541938,
+    0.0,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    6183.25266,
+    5616.93614,
+    910.823842,
+    6.89260317e-10,
+    -8.43219459e-05,
+    7.37861924e-10
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_J5",
+   "material": "steel",
+   "volume_mm3": 29.451233,
+   "centroid_mm": [
+    135.549995,
+    0.0,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    92.03042,
+    51.5374306,
+    51.5374263,
+    1.73440562e-12,
+    2.24681571e-08,
+    2.1512502e-11
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 01",
+   "group": "Fasteners_Roll",
+   "material": "steel",
+   "volume_mm3": 45.864043,
+   "centroid_mm": [
+    137.038981,
+    -0.0,
+    156.9
+   ],
+   "unit_inertia_mm5": [
+    52.8935861,
+    446.046226,
+    446.046223,
+    -6.03310917e-11,
+    -8.28219345e-05,
+    -8.08926855e-11
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 02",
+   "group": "Fasteners_Roll",
+   "material": "steel",
+   "volume_mm3": 45.864037,
+   "centroid_mm": [
+    137.038982,
+    -0.0,
+    172.900001
+   ],
+   "unit_inertia_mm5": [
+    52.8935967,
+    446.046163,
+    446.046161,
+    -6.19755184e-11,
+    2.13831663e-05,
+    -9.33354739e-11
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_Roll",
+   "material": "steel",
+   "volume_mm3": 16.681382,
+   "centroid_mm": [
+    132.200005,
+    0.0,
+    156.900002
+   ],
+   "unit_inertia_mm5": [
+    46.2704152,
+    26.6939534,
+    26.6937698,
+    1.42571698e-10,
+    1.16997398e-08,
+    1.65614093e-10
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_Roll",
+   "material": "steel",
+   "volume_mm3": 16.68138,
+   "centroid_mm": [
+    132.200005,
+    0.0,
+    172.900002
+   ],
+   "unit_inertia_mm5": [
+    46.2704129,
+    26.6939547,
+    26.6937654,
+    1.80262051e-10,
+    -3.31783667e-09,
+    2.33601635e-10
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW Brass M3 short - Tool - 01",
+   "group": "Fasteners_Roll",
+   "material": "brass",
+   "volume_mm3": 23.006686,
+   "centroid_mm": [
+    136.799995,
+    11.0,
+    153.9
+   ],
+   "unit_inertia_mm5": [
+    75.6202792,
+    68.4859509,
+    68.4859599,
+    -6.03904482e-10,
+    -1.16415322e-08,
+    -1.17142918e-09
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW Brass M3 short - Tool - 02",
+   "group": "Fasteners_Roll",
+   "material": "brass",
+   "volume_mm3": 23.006656,
+   "centroid_mm": [
+    136.799995,
+    -11.0,
+    175.899999
+   ],
+   "unit_inertia_mm5": [
+    75.6201907,
+    68.4858299,
+    68.4859126,
+    4.29281499e-10,
+    -9.77888703e-09,
+    3.78349796e-10
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW Brass M3 short - Tool - 03",
+   "group": "Fasteners_Roll",
+   "material": "brass",
+   "volume_mm3": 23.006686,
+   "centroid_mm": [
+    136.799995,
+    -11.0,
+    153.9
+   ],
+   "unit_inertia_mm5": [
+    75.6202792,
+    68.4859509,
+    68.4859599,
+    1.04046194e-09,
+    -1.84518285e-08,
+    1.4770194e-09
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "HW Brass M3 short - Tool - 04",
+   "group": "Fasteners_Roll",
+   "material": "brass",
+   "volume_mm3": 23.006656,
+   "centroid_mm": [
+    136.799995,
+    11.0,
+    175.899999
+   ],
+   "unit_inertia_mm5": [
+    75.6201907,
+    68.4858299,
+    68.4859126,
+    -7.27595761e-10,
+    -1.0477379e-09,
+    -1.36788003e-09
+   ]
+  },
+  {
+   "link": "wrist_roll_link",
+   "name": "P13  Roll disk",
+   "group": "Joint5_WristRoll",
+   "material": "pla",
+   "volume_mm3": 5483.637658,
+   "centroid_mm": [
+    136.354271,
+    0.0,
+    164.899999
+   ],
+   "unit_inertia_mm5": [
+    1183006.7,
+    613037.874,
+    592841.661,
+    2.79415265e-08,
+    -0.00107827783,
+    3.39503371e-08
+   ]
+  },
+  {
+   "link": "tool_flange_link",
+   "name": "P14  Tool flange",
+   "group": "EndEffector_Mount",
+   "material": "pla",
+   "volume_mm3": 2594.620131,
+   "centroid_mm": [
+    140.400002,
+    0.0,
+    164.899999
+   ],
+   "unit_inertia_mm5": [
+    685534.784,
+    349736.954,
+    340225.973,
+    8.58894735e-08,
+    -4.39584255e-07,
+    1.02517778e-07
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "ESP32_Dummy",
+   "group": "ESP32_Dummy",
+   "material": "esp32",
+   "volume_mm3": 2348.40056,
+   "centroid_mm": [
+    -25.75,
+    -25.0,
+    11.8
+   ],
+   "unit_inertia_mm5": [
+    159458.355,
+    519546.441,
+    678002.812,
+    0.0,
+    0.0,
+    -1.16415322e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "REF  USB shell",
+   "group": "ESP32_Dummy",
+   "material": "esp32",
+   "volume_mm3": 233.999977,
+   "centroid_mm": [
+    -50.25,
+    -25.0,
+    14.55
+   ],
+   "unit_inertia_mm5": [
+    1544.59479,
+    1393.46981,
+    2344.87477,
+    0.0,
+    -2.91038305e-11,
+    -4.36557457e-11
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "REF  Module and shield",
+   "group": "ESP32_Dummy",
+   "material": "esp32",
+   "volume_mm3": 1548.000412,
+   "centroid_mm": [
+    -15.0,
+    -25.0,
+    14.750001
+   ],
+   "unit_inertia_mm5": [
+    44181.223,
+    53985.2256,
+    93396.0249,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "REF  Header row 1",
+   "group": "ESP32_Dummy",
+   "material": "esp32",
+   "volume_mm3": 592.5,
+   "centroid_mm": [
+    -25.75,
+    -37.599998,
+    8.0
+   ],
+   "unit_inertia_mm5": [
+    2086.09375,
+    78814.8438,
+    77345.9375,
+    -1.16415322e-10,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "REF  Header row 2",
+   "group": "ESP32_Dummy",
+   "material": "esp32",
+   "volume_mm3": 592.5,
+   "centroid_mm": [
+    -25.75,
+    -12.4,
+    8.0
+   ],
+   "unit_inertia_mm5": [
+    2086.09375,
+    78814.8438,
+    77345.9375,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J1",
+   "material": "servo",
+   "volume_mm3": 6977.451648,
+   "centroid_mm": [
+    -5.309746,
+    -0.0,
+    30.603087
+   ],
+   "unit_inertia_mm5": [
+    434457.147,
+    679483.348,
+    416241.689,
+    1.55798126e-11,
+    -16357.2826,
+    -2.73135326e-11
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J1",
+   "material": "servo",
+   "volume_mm3": 50.066576,
+   "centroid_mm": [
+    0.0,
+    0.0,
+    45.425001
+   ],
+   "unit_inertia_mm5": [
+    105.354864,
+    105.354864,
+    156.450108,
+    -6.11066753e-14,
+    -5.47492605e-14,
+    4.4327778e-12
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW Brass M3 short - Lid - 01",
+   "group": "Fasteners_Base",
+   "material": "brass",
+   "volume_mm3": 23.006606,
+   "centroid_mm": [
+    48.499999,
+    -45.0,
+    30.0
+   ],
+   "unit_inertia_mm5": [
+    68.4854846,
+    68.4854928,
+    75.6200283,
+    -8.73114914e-11,
+    5.09317033e-11,
+    -3.63797881e-12
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW Brass M3 short - Lid - 02",
+   "group": "Fasteners_Base",
+   "material": "brass",
+   "volume_mm3": 23.006606,
+   "centroid_mm": [
+    -48.499999,
+    45.0,
+    30.0
+   ],
+   "unit_inertia_mm5": [
+    68.4854846,
+    68.4854928,
+    75.6200283,
+    4.65661287e-10,
+    5.31144906e-10,
+    1.96450856e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW Brass M3 short - Lid - 03",
+   "group": "Fasteners_Base",
+   "material": "brass",
+   "volume_mm3": 23.006606,
+   "centroid_mm": [
+    -48.499999,
+    -45.0,
+    30.0
+   ],
+   "unit_inertia_mm5": [
+    68.4854846,
+    68.4854928,
+    75.6200283,
+    -1.20780896e-09,
+    4.22005542e-10,
+    3.12866177e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW Brass M3 short - Lid - 04",
+   "group": "Fasteners_Base",
+   "material": "brass",
+   "volume_mm3": 23.006606,
+   "centroid_mm": [
+    48.499999,
+    45.0,
+    30.0
+   ],
+   "unit_inertia_mm5": [
+    68.4854846,
+    68.4854928,
+    75.6200283,
+    -1.30967237e-09,
+    -2.76486389e-10,
+    -5.20230969e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M3x8 - Lid - 01",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 120.239286,
+   "centroid_mm": [
+    48.5,
+    -45.0,
+    35.063055
+   ],
+   "unit_inertia_mm5": [
+    1386.63086,
+    1386.63075,
+    326.513788,
+    2.6775524e-09,
+    -4.92429244e-05,
+    1.10594556e-09
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M3x8 - Lid - 02",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 120.239286,
+   "centroid_mm": [
+    -48.5,
+    45.0,
+    35.063055
+   ],
+   "unit_inertia_mm5": [
+    1386.63086,
+    1386.63075,
+    326.513788,
+    0.0,
+    4.92420804e-05,
+    -4.36557457e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M3x8 - Lid - 03",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 120.239286,
+   "centroid_mm": [
+    -48.5,
+    -45.0,
+    35.063055
+   ],
+   "unit_inertia_mm5": [
+    1386.63086,
+    1386.63075,
+    326.513788,
+    -2.15368345e-09,
+    4.92446416e-05,
+    8.44011083e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M3x8 - Lid - 04",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 120.239286,
+   "centroid_mm": [
+    48.5,
+    45.0,
+    35.063055
+   ],
+   "unit_inertia_mm5": [
+    1386.63086,
+    1386.63075,
+    326.513788,
+    -1.10594556e-09,
+    -4.92417312e-05,
+    -4.65661287e-10
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 35.367352,
+   "centroid_mm": [
+    -19.3,
+    -0.0,
+    37.424511
+   ],
+   "unit_inertia_mm5": [
+    192.983778,
+    192.983779,
+    46.2115299,
+    1.44950718e-13,
+    -1.69865598e-06,
+    -5.36455136e-13
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_Base",
+   "material": "steel",
+   "volume_mm3": 35.367352,
+   "centroid_mm": [
+    8.3,
+    0.0,
+    37.424511
+   ],
+   "unit_inertia_mm5": [
+    192.983789,
+    192.983788,
+    46.2115276,
+    7.05509725e-14,
+    -7.07303116e-07,
+    2.62993992e-13
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "P01  Anchor tray",
+   "group": "Base_Assembly",
+   "material": "pla",
+   "volume_mm3": 106064.751,
+   "centroid_mm": [
+    -0.314292,
+    -0.127653,
+    7.935139
+   ],
+   "unit_inertia_mm5": [
+    155920374.0,
+    189415613.0,
+    327243394.0,
+    -829128.056,
+    -165484.999,
+    -212564.325
+   ]
+  },
+  {
+   "link": "base_link",
+   "name": "P02  Service lid and yaw race",
+   "group": "Base_Assembly",
+   "material": "pla",
+   "volume_mm3": 60838.440519,
+   "centroid_mm": [
+    0.115552,
+    -0.494874,
+    35.945913
+   ],
+   "unit_inertia_mm5": [
+    50401636.7,
+    58435269.0,
+    107042738.0,
+    -3478.97712,
+    12976.8248,
+    -55575.6142
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "MG90S_Dummy",
+   "group": "MG90S_Dummy_J6",
+   "material": "servo",
+   "volume_mm3": 6977.453987,
+   "centroid_mm": [
+    166.190255,
+    6.096914,
+    178.050003
+   ],
+   "unit_inertia_mm5": [
+    434457.431,
+    416241.65,
+    679483.22,
+    16357.2691,
+    0.00510397553,
+    -0.011428535
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "REF  Spline envelope",
+   "group": "MG90S_Dummy_J6",
+   "material": "servo",
+   "volume_mm3": 50.066607,
+   "centroid_mm": [
+    171.499999,
+    -8.725,
+    178.050001
+   ],
+   "unit_inertia_mm5": [
+    105.354956,
+    156.450243,
+    105.354981,
+    2.99769454e-09,
+    -6.96163625e-08,
+    2.83762347e-09
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x12 - Tool through bolts - 01",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 148.512278,
+   "centroid_mm": [
+    143.175762,
+    11.0,
+    153.899999
+   ],
+   "unit_inertia_mm5": [
+    358.319122,
+    3238.36579,
+    3238.3658,
+    -2.11949809e-05,
+    0.000181232579,
+    -5.76255843e-09
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x12 - Tool through bolts - 02",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 148.512269,
+   "centroid_mm": [
+    143.175762,
+    -11.0,
+    175.900001
+   ],
+   "unit_inertia_mm5": [
+    358.319097,
+    3238.36553,
+    3238.36561,
+    1.29640684e-05,
+    -0.000163190532,
+    7.56699592e-10
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x12 - Tool through bolts - 03",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 148.512277,
+   "centroid_mm": [
+    143.175762,
+    -11.0,
+    153.899999
+   ],
+   "unit_inertia_mm5": [
+    358.319119,
+    3238.36574,
+    3238.36576,
+    1.2964505e-05,
+    0.000181157608,
+    6.05359674e-09
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x12 - Tool through bolts - 04",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 148.512271,
+   "centroid_mm": [
+    143.175762,
+    11.0,
+    175.900001
+   ],
+   "unit_inertia_mm5": [
+    358.3191,
+    3238.36558,
+    3238.36566,
+    -2.11883453e-05,
+    -0.000163140241,
+    1.62981451e-09
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 01",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 35.367319,
+   "centroid_mm": [
+    152.2,
+    -0.72451,
+    178.050001
+   ],
+   "unit_inertia_mm5": [
+    192.983594,
+    46.2114307,
+    192.983663,
+    -3.83388488e-06,
+    -1.58324838e-08,
+    1.553114e-05
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M2x6 - Tapped servo mount - 02",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 35.367325,
+   "centroid_mm": [
+    179.799999,
+    -0.72451,
+    178.050001
+   ],
+   "unit_inertia_mm5": [
+    192.983608,
+    46.2114077,
+    192.983658,
+    -3.20012323e-05,
+    -6.37955964e-08,
+    1.55293565e-05
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x25 - Bearing bridge - 01",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 240.399162,
+   "centroid_mm": [
+    171.5,
+    -11.184069,
+    151.75
+   ],
+   "unit_inertia_mm5": [
+    18533.0322,
+    461.686469,
+    18533.0319,
+    -0.00028807309,
+    -6.61239028e-08,
+    0.000473686901
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW ISO4762 M3x25 - Bearing bridge - 02",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 240.399132,
+   "centroid_mm": [
+    152.0,
+    -11.18407,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    18533.0302,
+    461.686619,
+    18533.0302,
+    -0.00111632055,
+    -3.7252903e-08,
+    0.00122375437
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW DIN934 M3 - Captured in claw web - 01",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 44.876698,
+   "centroid_mm": [
+    171.499995,
+    3.2,
+    151.75
+   ],
+   "unit_inertia_mm5": [
+    142.879692,
+    242.6781,
+    142.880041,
+    4.8748916e-10,
+    3.28291208e-08,
+    1.41881173e-10
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW DIN934 M3 - Captured in claw web - 02",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 44.876606,
+   "centroid_mm": [
+    152.0,
+    3.2,
+    164.899991
+   ],
+   "unit_inertia_mm5": [
+    142.879311,
+    242.677274,
+    142.879507,
+    3.6743586e-10,
+    1.60653144e-08,
+    6.80302037e-10
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW Sleeve 4x3.12x5 - idler",
+   "group": "Fasteners_ClawCarrier",
+   "material": "brass",
+   "volume_mm3": 24.603692,
+   "centroid_mm": [
+    171.499998,
+    -12.200001,
+    151.749997
+   ],
+   "unit_inertia_mm5": [
+    90.8282668,
+    79.141126,
+    90.8282423,
+    1.84154487e-08,
+    -2.31550075e-07,
+    1.83499651e-08
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "HW Washer M3x0.5 - bridge",
+   "group": "Fasteners_ClawCarrier",
+   "material": "steel",
+   "volume_mm3": 15.22025,
+   "centroid_mm": [
+    152.0,
+    0.25,
+    164.9
+   ],
+   "unit_inertia_mm5": [
+    56.6672189,
+    112.700284,
+    56.6672418,
+    6.82121026e-12,
+    -3.89991328e-09,
+    -1.08002496e-11
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "P15  Claw adapter and servo web",
+   "group": "Gripper_Carrier",
+   "material": "pla",
+   "volume_mm3": 7122.142711,
+   "centroid_mm": [
+    154.298808,
+    1.002853,
+    165.314973
+   ],
+   "unit_inertia_mm5": [
+    1386984.28,
+    2224338.26,
+    1751414.38,
+    -79502.398,
+    -68456.0124,
+    -3603.04393
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "P18  Front bearing bridge",
+   "group": "Gripper_Carrier",
+   "material": "pla",
+   "volume_mm3": 3377.345716,
+   "centroid_mm": [
+    160.909347,
+    -14.995026,
+    165.89246
+   ],
+   "unit_inertia_mm5": [
+    394973.818,
+    583936.232,
+    381001.196,
+    83399.4977,
+    -31700.3581,
+    7512.35637
+   ]
+  },
+  {
+   "link": "gripper_base_link",
+   "name": "P19  Idler spacer",
+   "group": "Gripper_Carrier",
+   "material": "pla",
+   "volume_mm3": 885.19639,
+   "centroid_mm": [
+    171.5,
+    -4.6,
+    151.749999
+   ],
+   "unit_inertia_mm5": [
+    14949.3575,
+    14549.4092,
+    14949.3595,
+    8.96397978e-09,
+    -1.56462193e-07,
+    1.08266249e-08
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "REF  Trimmed double arm",
+   "group": "REF_Hardware_Claw",
+   "material": "nylon",
+   "volume_mm3": 211.146475,
+   "centroid_mm": [
+    171.5,
+    -9.941945,
+    178.05
+   ],
+   "unit_inertia_mm5": [
+    5616.967,
+    6183.28388,
+    910.827843,
+    1.95615576e-05,
+    5.86733222e-08,
+    -1.59433694e-05
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "REF  Retainer head",
+   "group": "REF_Hardware_Claw",
+   "material": "steel",
+   "volume_mm3": 29.450943,
+   "centroid_mm": [
+    171.499999,
+    -11.95,
+    178.050001
+   ],
+   "unit_inertia_mm5": [
+    51.5368181,
+    92.0295476,
+    51.5368332,
+    -4.43105819e-09,
+    7.19446689e-08,
+    -5.79893822e-09
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 01",
+   "group": "Fasteners_ClawDrive",
+   "material": "steel",
+   "volume_mm3": 45.864045,
+   "centroid_mm": [
+    171.5,
+    -12.638979,
+    170.05
+   ],
+   "unit_inertia_mm5": [
+    446.046246,
+    52.8935269,
+    446.046214,
+    -2.95747886e-05,
+    8.54488462e-08,
+    4.8191403e-05
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "HW ISO4762 M2x8 - Horn bolts - 02",
+   "group": "Fasteners_ClawDrive",
+   "material": "steel",
+   "volume_mm3": 45.864053,
+   "centroid_mm": [
+    171.5,
+    -12.638977,
+    186.049999
+   ],
+   "unit_inertia_mm5": [
+    446.046348,
+    52.8934915,
+    446.046304,
+    -2.95827631e-05,
+    1.35507435e-07,
+    -4.11914225e-05
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "HW DIN934 M2 - Horn nuts - 01",
+   "group": "Fasteners_ClawDrive",
+   "material": "steel",
+   "volume_mm3": 16.681426,
+   "centroid_mm": [
+    171.5,
+    -8.6,
+    170.05
+   ],
+   "unit_inertia_mm5": [
+    26.6939501,
+    46.2704583,
+    26.6939156,
+    -1.09139364e-11,
+    1.74622983e-10,
+    6.91215973e-11
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "HW DIN934 M2 - Horn nuts - 02",
+   "group": "Fasteners_ClawDrive",
+   "material": "steel",
+   "volume_mm3": 16.681379,
+   "centroid_mm": [
+    171.5,
+    -8.6,
+    186.050003
+   ],
+   "unit_inertia_mm5": [
+    26.6937554,
+    46.2702434,
+    26.6938754,
+    -1.75350579e-09,
+    3.84170562e-08,
+    -2.24463292e-09
+   ]
+  },
+  {
+   "link": "claw_a_link",
+   "name": "P16  Driven finger and pinion",
+   "group": "Claw_Drive_26T",
+   "material": "pla",
+   "volume_mm3": 3606.696581,
+   "centroid_mm": [
+    190.235044,
+    -9.052121,
+    174.95046
+   ],
+   "unit_inertia_mm5": [
+    318233.956,
+    1346543.88,
+    1327643.8,
+    -245387.409,
+    243232.354,
+    80877.9655
+   ]
+  },
+  {
+   "link": "claw_b_link",
+   "name": "P17  Mating finger and gear",
+   "group": "Claw_Follower_26T",
+   "material": "pla",
+   "volume_mm3": 4276.077052,
+   "centroid_mm": [
+    187.276405,
+    -9.417404,
+    154.369718
+   ],
+   "unit_inertia_mm5": [
+    346231.432,
+    1587492.33,
+    1548971.28,
+    -270378.929,
+    -276203.309,
+    -84897.9206
+   ]
+  }
+ ]
+}

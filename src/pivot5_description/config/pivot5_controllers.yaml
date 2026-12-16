@@ -1,0 +1,52 @@
+# ros2_control controllers for the PIVOT 5 arm in Gazebo (ROS 2 Humble).
+# Loaded by ign_ros2_control (Fortress) or gazebo_ros2_control (Classic) through the
+# <parameters> tag in urdf/pivot5.urdf.xacro. Every MG90S is a position-controlled joint.
+# claw_b_joint is driven by the Gazebo plugin as a mimic of claw_a_joint (multiplier -1),
+# so only claw_a_joint is commanded.
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - base_yaw_joint
+      - shoulder_pitch_joint
+      - elbow_pitch_joint
+      - wrist_pitch_joint
+      - wrist_roll_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - claw_a_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0

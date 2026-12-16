@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!-- Desk-top world for PIVOT 5 in Gazebo Classic 11 (ROS 2 Humble). Lighting and ground are defined
+     inline, so no models are downloaded. The robot is spawned by gazebo_classic.launch.py. -->
+<sdf version="1.6">
+  <world name="pivot5_desk">
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.45 0.45 0.45 1</ambient>
+      <background>0.75 0.80 0.85 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0.55 -0.55 0.40 0 0.42 2.36</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.9</direction>
+    </light>
+
+    <model name="desk_surface">
+      <static>true</static>
+      <link name="surface">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>2 2</size></plane></geometry>
+          <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>2 2</size></plane></geometry>
+          <material>
+            <ambient>0.62 0.56 0.48 1</ambient>
+            <diffuse>0.62 0.56 0.48 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 20 x 20 x 40 mm light test block inside the claw's reach (grasp_frame reaches about
+         x = 0.156 m, z = 0.033 m at joints 0, -8, -5, -45, 0 deg). -->
+    <model name="test_block">
+      <pose>0.155 0 0.02 0 0 0</pose>
+      <link name="block">
+        <inertial>
+          <mass>0.01</mass>
+          <inertia>
+            <ixx>1.6667e-06</ixx><iyy>1.6667e-06</iyy><izz>6.6667e-07</izz>
+            <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.02 0.02 0.04</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.02 0.02 0.04</size></box></geometry>
+          <material>
+            <ambient>0.85 0.15 0.15 1</ambient>
+            <diffuse>0.85 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
