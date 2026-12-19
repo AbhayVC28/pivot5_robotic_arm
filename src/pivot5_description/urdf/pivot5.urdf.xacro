@@ -1,199 +1,122 @@
 <?xml version="1.0"?>
 <!--
-  PIVOT 5 for ROS 2 Humble: simulation wrapper around pivot5.urdf (generated, do not edit by hand).
-    xacro pivot5.urdf.xacro sim:=fortress   Ignition Gazebo Fortress + ign_ros2_control (default)
-    xacro pivot5.urdf.xacro sim:=classic    Gazebo Classic 11 + gazebo_ros2_control
-    xacro pivot5.urdf.xacro sim:=none       same as pivot5.urdf
-  Humble mimic handling: claw_b_joint carries <param name="mimic"> and <param name="multiplier">
-  inside <ros2_control>; the Gazebo plugin drives it from claw_a_joint. Do not command it.
+  PIVOT 5 for ROS 2 Humble: Ignition Gazebo Fortress wrapper around pivot5.urdf.
+    xacro pivot5.urdf.xacro
+
+  Servos: one JointPositionController per arm joint in velocity mode (use_velocity_commands); the two claw
+  fingers use force (PD) mode, see pivot5_claw_servo below. Each arm joint moves
+  toward its commanded angle at up to servo_speed (MG90S: 0.10 s/60 deg = 10.472 rad/s) and then holds it,
+  like a hobby position servo. Torque is limited by the URDF <limit effort>, so the arm only sags if a joint
+  is overloaded. Commands come from ROS on /pivot5/<joint>/cmd_pos (std_msgs/Float64, radians) through
+  ros_gz_bridge; claw_b_joint is commanded as -claw_a_joint by joint_state_splitter.
+  The simulated joint angles are published on /pivot5/joint_states and bridged to /joint_states, which
+  robot_state_publisher turns into TF for RViz, so RViz always shows the simulated arm.
 -->
 <robot name="pivot5" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:arg name="sim" default="fortress"/>
-  <xacro:property name="sim" value="$(arg sim)"/>
-  <xacro:property name="controllers_yaml" value="$(find pivot5_description)/config/pivot5_controllers.yaml"/>
-
-  <!-- Robot description: links, joints, inertia, meshes and the URDF <mimic> tag. -->
+  <!-- Robot description: links, joints, limits, inertia, meshes and the URDF <mimic> tag. -->
   <xacro:include filename="pivot5.urdf"/>
 
-  <xacro:macro name="pivot5_ros2_control" params="hardware">
-    <ros2_control name="Pivot5GazeboSystem" type="system">
-      <hardware>
-        <plugin>${hardware}</plugin>
-      </hardware>
-      <joint name="base_yaw_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="shoulder_pitch_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="elbow_pitch_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="wrist_pitch_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="wrist_roll_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="claw_a_joint">
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="claw_b_joint">
-        <param name="mimic">claw_a_joint</param>
-        <param name="multiplier">-1</param>
-        <command_interface name="position"/>
-        <state_interface name="position">
-          <param name="initial_value">0.0</param>
-        </state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-    </ros2_control>
+  <xacro:property name="servo_speed" value="10.472"/>
+
+  <!-- Servo-like position controller for one joint (Ignition Fortress) -->
+  <xacro:macro name="pivot5_servo" params="joint">
+    <gazebo>
+      <plugin filename="ignition-gazebo-joint-position-controller-system"
+              name="ignition::gazebo::systems::JointPositionController">
+        <joint_name>${joint}</joint_name>
+        <topic>/pivot5/${joint}/cmd_pos</topic>
+        <use_velocity_commands>true</use_velocity_commands>
+        <cmd_max>${servo_speed}</cmd_max>
+        <cmd_min>-${servo_speed}</cmd_min>
+        <initial_position>0</initial_position>
+      </plugin>
+    </gazebo>
   </xacro:macro>
 
-  <!-- Ignition Gazebo Fortress (Humble default). The ign_ names are kept by current
-       gz_ros2_control releases as aliases, so they work on old and new Humble installs. -->
-  <xacro:if value="${sim == 'fortress'}">
-    <xacro:pivot5_ros2_control hardware="ign_ros2_control/IgnitionSystem"/>
+  <xacro:pivot5_servo joint="base_yaw_joint"/>
+  <xacro:pivot5_servo joint="shoulder_pitch_joint"/>
+  <xacro:pivot5_servo joint="elbow_pitch_joint"/>
+  <xacro:pivot5_servo joint="wrist_pitch_joint"/>
+  <xacro:pivot5_servo joint="wrist_roll_joint"/>
+  <!-- Claw fingers: force (PD) mode instead of velocity mode. Fortress runs DART 6.12, where a joint driven
+       by a velocity (servo) command cannot leave a position limit once it is on it (gz-sim #1684,
+       DART #1583 / #2086). Gravity holds the upper finger on its closed stop (0 rad), so in velocity mode it
+       stayed pinned there while the lower finger tracked; rolling the wrist swapped the roles. Effort
+       commands also act on the stop. Keep i_gain at 0: the PID has no anti-windup and the error integrates
+       while a finger rests on its stop. -->
+  <xacro:macro name="pivot5_claw_servo" params="joint p_gain:=0.05 i_gain:=0.0 d_gain:=0.0006 effort:=0.216">
     <gazebo>
-      <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
-        <parameters>${controllers_yaml}</parameters>
+      <plugin filename="ignition-gazebo-joint-position-controller-system"
+              name="ignition::gazebo::systems::JointPositionController">
+        <joint_name>${joint}</joint_name>
+        <topic>/pivot5/${joint}/cmd_pos</topic>
+        <p_gain>${p_gain}</p_gain>
+        <i_gain>${i_gain}</i_gain>
+        <d_gain>${d_gain}</d_gain>
+        <cmd_max>${effort}</cmd_max>
+        <cmd_min>-${effort}</cmd_min>
+        <initial_position>0</initial_position>
       </plugin>
     </gazebo>
-  </xacro:if>
- 
-  <!-- Gazebo Classic 11. It ignores URDF colours, so each link gets one colour here. -->
-  <xacro:if value="${sim == 'classic'}">
-    <xacro:pivot5_ros2_control hardware="gazebo_ros2_control/GazeboSystem"/>
-    <gazebo>
-      <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-        <parameters>${controllers_yaml}</parameters>
-      </plugin>
-    </gazebo>
-    <gazebo reference="base_link">
-      <visual>
-        <material>
-          <ambient>0.3098 0.4078 0.5059 1</ambient>
-          <diffuse>0.3098 0.4078 0.5059 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="turntable_link">
-      <visual>
-        <material>
-          <ambient>0.9961 0.6353 0.1922 1</ambient>
-          <diffuse>0.9961 0.6353 0.1922 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="upper_arm_link">
-      <visual>
-        <material>
-          <ambient>0.2275 0.4824 0.6078 1</ambient>
-          <diffuse>0.2275 0.4824 0.6078 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="forearm_link">
-      <visual>
-        <material>
-          <ambient>0.2275 0.4824 0.6078 1</ambient>
-          <diffuse>0.2275 0.4824 0.6078 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="wrist_pitch_link">
-      <visual>
-        <material>
-          <ambient>0.9961 0.6353 0.1922 1</ambient>
-          <diffuse>0.9961 0.6353 0.1922 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="wrist_roll_link">
-      <visual>
-        <material>
-          <ambient>0.9961 0.6353 0.1922 1</ambient>
-          <diffuse>0.9961 0.6353 0.1922 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="tool_flange_link">
-      <visual>
-        <material>
-          <ambient>0.3098 0.4078 0.5059 1</ambient>
-          <diffuse>0.3098 0.4078 0.5059 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="gripper_base_link">
-      <visual>
-        <material>
-          <ambient>0.2275 0.4824 0.6078 1</ambient>
-          <diffuse>0.2275 0.4824 0.6078 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="claw_a_link">
-      <visual>
-        <material>
-          <ambient>0.9961 0.6353 0.1922 1</ambient>
-          <diffuse>0.9961 0.6353 0.1922 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-    <gazebo reference="claw_b_link">
-      <visual>
-        <material>
-          <ambient>0.9098 0.9333 0.9294 1</ambient>
-          <diffuse>0.9098 0.9333 0.9294 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
-        </material>
-      </visual>
-    </gazebo>
-  </xacro:if>
+  </xacro:macro>
 
-  <!-- Grip friction on both claws (used by Fortress and Classic). -->
-  <xacro:unless value="${sim == 'none'}">
-    <gazebo reference="claw_a_link">
-      <mu1>1.0</mu1>
-      <mu2>1.0</mu2>
-    </gazebo>
-    <gazebo reference="claw_b_link">
-      <mu1>1.0</mu1>
-      <mu2>1.0</mu2>
-    </gazebo>
-  </xacro:unless>
+  <xacro:pivot5_claw_servo joint="claw_a_joint"/>
+  <xacro:pivot5_claw_servo joint="claw_b_joint"/>
+
+  <!-- Simulated joint angles for RViz: /pivot5/joint_states (bridged to ROS /joint_states) -->
+  <gazebo>
+    <plugin filename="ignition-gazebo-joint-state-publisher-system"
+            name="ignition::gazebo::systems::JointStatePublisher">
+      <topic>/pivot5/joint_states</topic>
+      <update_rate>50</update_rate>
+      <joint_name>base_yaw_joint</joint_name>
+      <joint_name>shoulder_pitch_joint</joint_name>
+      <joint_name>elbow_pitch_joint</joint_name>
+      <joint_name>wrist_pitch_joint</joint_name>
+      <joint_name>wrist_roll_joint</joint_name>
+      <joint_name>claw_a_joint</joint_name>
+      <joint_name>claw_b_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <!-- Grip friction on both claws -->
+  <gazebo reference="claw_a_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+  <gazebo reference="claw_b_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <!-- ESP32-CAM / OV2640: image on /camera/image_raw, calibration on /camera/camera_info (bridged to ROS).
+       The sensor looks along camera_link +X; image "up" is camera_link +Z, i.e. rotated with the board. -->
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.015</near>
+          <far>15</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+        <camera_info_topic>/camera/camera_info</camera_info_topic>
+      </camera>
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <visualize>true</visualize>
+      <topic>/camera/image_raw</topic>
+      <ignition_frame_id>camera_optical_frame</ignition_frame_id>
+    </sensor>
+  </gazebo>
+
 </robot>

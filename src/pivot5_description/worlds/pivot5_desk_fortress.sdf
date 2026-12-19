@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Desk-top world for PIVOT 5 in Ignition Gazebo Fortress (ROS 2 Humble). The ground plane is the
-     desk surface at z = 0. The robot is spawned by gazebo_fortress.launch.py and is fixed to the
+     desk surface at z = 0. The robot is spawned by launch/gazebo_f.launch.xml and is fixed to the
      world through its 'world' link. -->
 <sdf version="1.8">
   <world name="pivot5_desk">
@@ -11,6 +11,11 @@
     <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
     <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
     <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin
+  filename="ignition-gazebo-sensors-system"
+  name="ignition::gazebo::systems::Sensors">
+  <render_engine>ogre2</render_engine>
+</plugin>
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>

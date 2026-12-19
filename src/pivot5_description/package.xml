@@ -4,11 +4,16 @@
   <name>pivot5_description</name>
   <version>1.1.0</version>
   <description>ROS 2 Humble description of the PIVOT 5 MG90S desktop arm with geared claw: URDF, meshes,
-    Gazebo Fortress / Classic worlds and ros2_control setup.</description>
+    and Ignition Gazebo Fortress worlds.</description>
   <maintainer email="you@example.com">PIVOT 5 user</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- joint_state_splitter (C++): slider angles -> Gazebo servo commands -->
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
 
   <exec_depend>xacro</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
@@ -23,12 +28,8 @@
   <!-- Ignition Gazebo Fortress (default simulator for Humble) -->
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
-  <exec_depend>ign_ros2_control</exec_depend>
-  <!-- Gazebo Classic is optional: sudo apt install ros-humble-gazebo-ros-pkgs ros-humble-gazebo-ros2-control -->
 
   <export>
     <build_type>ament_cmake</build_type>
-    <!-- Lets gazebo_ros (Classic) and ros_gz_sim (Fortress) resolve package://pivot5_description URIs -->
-    <gazebo_ros gazebo_model_path="${prefix}/.."/>
   </export>
 </package>

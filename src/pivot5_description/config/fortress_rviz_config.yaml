@@ -1,5 +1,70 @@
+# ros_gz_bridge topics for PIVOT 5 in Ignition Gazebo Fortress (loaded by launch/gazebo_f.launch.xml).
+# GZ_TO_ROS: clock, simulated joint states, camera image and calibration.
+# ROS_TO_GZ: one position command per servo, published by joint_state_splitter from the GUI sliders.
+
 - ros_topic_name: "/clock"
   gz_topic_name: "/clock"
   ros_type_name: "rosgraph_msgs/msg/Clock"
   gz_type_name: "ignition.msgs.Clock"
   direction: GZ_TO_ROS
+
+# Simulated joint angles (Gazebo JointStatePublisher) -> robot_state_publisher -> TF -> RViz
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/pivot5/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "ignition.msgs.Model"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "ignition.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/pivot5/base_yaw_joint/cmd_pos"
+  gz_topic_name: "/pivot5/base_yaw_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/shoulder_pitch_joint/cmd_pos"
+  gz_topic_name: "/pivot5/shoulder_pitch_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/elbow_pitch_joint/cmd_pos"
+  gz_topic_name: "/pivot5/elbow_pitch_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/wrist_pitch_joint/cmd_pos"
+  gz_topic_name: "/pivot5/wrist_pitch_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/wrist_roll_joint/cmd_pos"
+  gz_topic_name: "/pivot5/wrist_roll_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/claw_a_joint/cmd_pos"
+  gz_topic_name: "/pivot5/claw_a_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pivot5/claw_b_joint/cmd_pos"
+  gz_topic_name: "/pivot5/claw_b_joint/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ

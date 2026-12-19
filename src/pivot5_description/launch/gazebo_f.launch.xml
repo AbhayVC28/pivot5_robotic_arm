@@ -1,36 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  PIVOT 5: Ignition Gazebo Fortress + RViz2, both driven by joint_state_publisher_gui.
+
+    ros2 launch pivot5_description gazebo_f.launch.xml            (Gazebo + RViz + sliders)
+    ros2 launch pivot5_description gazebo_f.launch.xml rviz:=false
+
+  Data flow (Gazebo is the single source of truth, so both windows stay in sync):
+    joint_state_publisher_gui  -> /pivot5/joint_commands        (slider angles, sensor_msgs/JointState)
+    joint_state_splitter       -> /pivot5/<joint>/cmd_pos       (std_msgs/Float64 per servo; claw_b = -claw_a)
+    ros_gz_bridge              -> Gazebo JointPositionController servos
+    Gazebo JointStatePublisher -> /pivot5/joint_states -> ros_gz_bridge -> /joint_states
+    robot_state_publisher      -> /tf -> RViz RobotModel        (shows the simulated arm, not the sliders)
+    Gazebo camera              -> /camera/image_raw, /camera/camera_info -> RViz Image display
+-->
 <launch>
-  <let name="urdf_path" value="$(find-pkg-share pivot5_description)/urdf/pivot5.urdf.xacro" />
-  <let name="rviz_config_path" value="$(find-pkg-share pivot5_description)/rviz/pivot5.rviz" />
-  <let name="gazebo_config_path" value="$(find-pkg-share pivot5_description)/config/fortress_rviz_config.yaml" />
-  <let name="world_path" value="$(find-pkg-share pivot5_description)/worlds/pivot5_desk_fortress.sdf" />
+  <arg name="rviz" default="true" description="Start RViz2 with the PIVOT 5 view and camera image"/>
+  <arg name="world" default="$(find-pkg-share pivot5_description)/worlds/pivot5_desk_fortress.sdf"
+       description="Ignition Gazebo world file"/>
 
-  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher" >
-    <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" type="str"/>
-  </node>
+  <let name="pkg_share" value="$(find-pkg-share pivot5_description)"/>
+  <let name="urdf_path" value="$(var pkg_share)/urdf/pivot5.urdf.xacro"/>
+  <let name="rviz_config_path" value="$(var pkg_share)/rviz/pivot5.rviz"/>
+  <let name="bridge_config_path" value="$(var pkg_share)/config/fortress_rviz_config.yaml"/>
 
-  <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/> -->
+  <!-- Lets Gazebo resolve package://pivot5_description/... mesh URIs -->
+  <set_env name="IGN_GAZEBO_RESOURCE_PATH" value="$(var pkg_share)/.."/>
+  <set_env name="GZ_SIM_RESOURCE_PATH" value="$(var pkg_share)/.."/>
 
-  <node pkg="rviz2" exec="rviz2" args="-d $(var rviz_config_path)"/> 
-
-  <node pkg="ros_gz_sim" exec="create" output="screen"
-          args="-topic robot_description -name my_robot" />
-
-  <node pkg="ros_gz_bridge" exec="parameter_bridge" >
-    <param name="config_file" value="$(var gazebo_config_path)"/>
-  </node>
-
+  <!-- Gazebo Fortress, started running (-r) so /clock advances immediately -->
   <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
-        <arg name="gz_args" value="$(var world_path) -r"/>
-    </include>
-    
-  <node pkg="controller_manager" exec="spawner" output="screen"
-        args="joint_state_broadcaster -c /controller_manager --controller-manager-timeout 60" />
+    <arg name="gz_args" value="$(var world) -r"/>
+  </include>
 
-  <node pkg="controller_manager" exec="spawner" output="screen"
-        args="arm_controller gripper_controller -c /controller_manager --controller-manager-timeout 60" />
-
-  <node pkg="rqt_joint_trajectory_controller" exec="rqt_joint_trajectory_controller" output="screen">
-    <param name="use_sim_time" value="true" />
+  <!-- Robot description + TF from the simulated joint states -->
+  <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher" output="screen">
+    <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" type="str"/>
+    <param name="use_sim_time" value="true"/>
   </node>
-  
+
+  <!-- Spawn the arm from /robot_description (fixed to the world through its 'world' link) -->
+  <node pkg="ros_gz_sim" exec="create" name="spawn_pivot5" output="screen"
+        args="-topic robot_description -name pivot5"/>
+
+  <!-- Clock, joint states and camera from Gazebo; servo commands to Gazebo -->
+  <node pkg="ros_gz_bridge" exec="parameter_bridge" name="pivot5_bridge" output="screen">
+    <param name="config_file" value="$(var bridge_config_path)"/>
+  </node>
+
+  <!-- Sliders publish the commanded angles only (not /joint_states) -->
+  <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" name="joint_state_publisher_gui" output="screen">
+    <param name="use_sim_time" value="true"/>
+    <param name="rate" value="30"/>
+    <remap from="joint_states" to="/pivot5/joint_commands"/>
+  </node>
+
+  <!-- Slider angles -> one Float64 command per Gazebo servo -->
+  <node pkg="pivot5_description" exec="joint_state_splitter" name="joint_state_splitter" output="screen">
+    <param name="use_sim_time" value="true"/>
+    <remap from="/joint_states" to="/pivot5/joint_commands"/>
+  </node>
+
+  <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen" args="-d $(var rviz_config_path)" if="$(var rviz)">
+    <param name="use_sim_time" value="true"/>
+  </node>
 </launch>

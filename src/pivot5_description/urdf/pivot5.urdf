@@ -6,7 +6,11 @@
   +X forward (tool direction), +Y left, +Z up. The upper arm is vertical and the forearm points along +X.
   Joint axes and signs match the Fusion joints, so CAD Drive Joints angles equal ROS joint positions.
   Printed parts: solid PLA at 1240 kg/m^3. MG90S: 13.4 g each.
-  Effort 0.1765 N m and velocity 10.472 rad/s per servo axis (TowerPro MG90S 4.8 V: 1.8 kgf cm stall, 0.10 s/60 deg no-load).
+  Joint limits are the mechanical hard stops of the CAD (each joint swept from the zero pose with the others at zero,
+  360 deg servos, about 1 deg kept clear of contact). Desk contact and multi-joint self-collision are not limits.
+  Effort: 0.216 N m = MG90S stall at 6 V (2.2 kgf cm); velocity 10.472 rad/s (0.10 s/60 deg).
+  SIMULATION VALUES: shoulder 0.85 N m and elbow 0.40 N m. Holding the stretched arm needs up to 0.34 N m (shoulder)
+  and 0.19 N m (elbow), more than a real MG90S gives; use a stronger shoulder servo or a counterbalance spring.
   Collision shapes are simplified convex pieces; visuals are the CAD tessellation.
   Plain URDF for ROS 2 Humble: no simulator tags. Gazebo and ros2_control are added by
   urdf/pivot5.urdf.xacro (sim:=fortress | classic | none), which includes this file.
@@ -297,6 +301,76 @@
   <!-- Tool centre point: midway along the 9 mm gripping pads, on the tool axis. No mass. -->
   <link name="grasp_frame"/>
 
+  <link name="camera_mount_link">
+    <inertial>
+      <origin xyz="0.00262369826 -0.00490152557 0.0296938267" rpy="0 0 0"/>
+      <mass value="0.00522679386"/>
+      <inertia ixx="2.22080741e-06" ixy="-5.62521551e-09" ixz="1.90381141e-08" iyy="1.3401381e-06" iyz="3.47708507e-07" izz="9.10961794e-07"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.002 0 0.0173" rpy="0 0 0"/>
+      <geometry><box size="0.004 0.0305 0.0216"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0008 -0.00305 0.0435" rpy="0 0 0"/>
+      <geometry><box size="0.0016 0.0427 0.0308"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <visual>
+      <origin xyz="0.003875 -0.00305 0.0289" rpy="0 0 0"/>
+      <geometry><box size="0.00455 0.0427 0.0016"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <visual>
+      <origin xyz="0.003875 -0.00305 0.0581" rpy="0 0 0"/>
+      <geometry><box size="0.00455 0.0427 0.0016"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <visual>
+      <origin xyz="0.003875 -0.0236 0.0435" rpy="0 0 0"/>
+      <geometry><box size="0.00455 0.0016 0.0276"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <visual>
+      <origin xyz="0.00285 -0.01965 0.0435" rpy="0 0 0"/>
+      <geometry><box size="0.0025 0.0063 0.0276"/></geometry>
+      <material name="pivot5_navy"/>
+    </visual>
+    <collision>
+      <origin xyz="0.00175 0 0.0173" rpy="0 0 0"/>
+      <geometry><box size="0.0035 0.0305 0.0216"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.003075 -0.00305 0.0435" rpy="0 0 0"/>
+      <geometry><box size="0.00615 0.0427 0.0308"/></geometry>
+    </collision>
+  </link>
+
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="-0.00939330829 -0.00668340179 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1.49733207e-06" ixy="9.38201948e-08" ixz="0" iyy="4.64972566e-07" iyz="0" izz="1.20418537e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.009525 -0.01025 0" rpy="0 0 0"/>
+      <geometry><box size="0.00125 0.0405 0.027"/></geometry>
+      <material name="pivot5_pcb"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.010625 -0.01025 0" rpy="0 0 0"/>
+      <geometry><box size="0.00995 0.0405 0.027"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.002825 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.00565 0.00812 0.00812"/></geometry>
+    </collision>
+  </link>
+
+  <link name="camera_optical_frame"/>
+
+
   <joint name="world_to_base" type="fixed">
     <parent link="world"/>
     <child link="base_link"/>
@@ -309,7 +383,7 @@
     <child link="turntable_link"/>
     <origin xyz="0 0 0.0479" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-1.134464" upper="1.134464" effort="0.1765" velocity="10.472"/>
+    <limit lower="-3.141593" upper="3.141593" effort="0.216" velocity="10.472"/>
     <dynamics damping="0.02" friction="0"/>
   </joint>
 
@@ -319,7 +393,7 @@
     <child link="upper_arm_link"/>
     <origin xyz="0 0 0.037" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-0.139626" upper="0.959931" effort="0.1765" velocity="10.472"/>
+    <limit lower="-1.535890" upper="2.094395" effort="0.85" velocity="10.472"/>
     <dynamics damping="0.02" friction="0"/>
   </joint>
 
@@ -329,7 +403,7 @@
     <child link="forearm_link"/>
     <origin xyz="0 0 0.08" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-0.087266" upper="1.396263" effort="0.1765" velocity="10.472"/>
+    <limit lower="-0.820305" upper="3.141593" effort="0.40" velocity="10.472"/>
     <dynamics damping="0.02" friction="0"/>
   </joint>
 
@@ -339,7 +413,7 @@
     <child link="wrist_pitch_link"/>
     <origin xyz="0.076 0 0" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-1.047198" upper="1.047198" effort="0.1765" velocity="10.472"/>
+    <limit lower="-2.216568" upper="2.391101" effort="0.216" velocity="10.472"/>
     <dynamics damping="0.011" friction="0"/>
   </joint>
 
@@ -349,7 +423,7 @@
     <child link="wrist_roll_link"/>
     <origin xyz="0.0588 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-1.396263" upper="1.396263" effort="0.1765" velocity="10.472"/>
+    <limit lower="-3.141593" upper="3.141593" effort="0.216" velocity="10.472"/>
     <dynamics damping="0.00031" friction="0"/>
   </joint>
 
@@ -373,7 +447,7 @@
     <child link="claw_a_link"/>
     <origin xyz="0.0295 -0.0122 0.01315" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="0" upper="0.523599" effort="0.1765" velocity="10.472"/>
+    <limit lower="0" upper="2.792527" effort="0.216" velocity="10.472"/>
     <dynamics damping="6.7e-05" friction="0"/>
   </joint>
 
@@ -383,7 +457,7 @@
     <child link="claw_b_link"/>
     <origin xyz="0.0295 -0.0122 -0.01315" rpy="0 0 0"/>
     <axis xyz="0 -1 0"/>
-    <limit lower="-0.523599" upper="0" effort="0.1765" velocity="10.472"/>
+    <limit lower="-2.792527" upper="0" effort="0.216" velocity="10.472"/>
     <dynamics damping="6.6e-05" friction="0"/>
     <mimic joint="claw_a_joint" multiplier="-1" offset="0"/>
   </joint>
@@ -758,4 +832,77 @@
     <child link="claw_a_link_silver_vis"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
+
+  <link name="camera_link_silver_vis">
+    <visual>
+      <origin xyz="-0.007275 -0.01445 0" rpy="0 0 0"/>
+      <geometry><box size="0.00325 0.0179 0.018"/></geometry>
+      <material name="pivot5_silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.012875 0.0025 0" rpy="0 0 0"/>
+      <geometry><box size="0.00545 0.015 0.014"/></geometry>
+      <material name="pivot5_silver"/>
+    </visual>
+  </link>
+  <joint name="camera_link_silver_vis_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_silver_vis"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="camera_link_black_vis">
+    <visual>
+      <origin xyz="-0.0085 -0.02695 0" rpy="0 0 0"/>
+      <geometry><box size="0.0008 0.0071 0.018"/></geometry>
+      <material name="pivot5_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.0067 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.0044 0.00812 0.00812"/></geometry>
+      <material name="pivot5_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.00225 0 0" rpy="0 1.57079633 0"/>
+      <geometry><cylinder radius="0.00396" length="0.0045"/></geometry>
+      <material name="pivot5_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.0114 -0.00216 -0.0113" rpy="0 0 0"/>
+      <geometry><box size="0.0025 0.02032 0.0025"/></geometry>
+      <material name="pivot5_black"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.0114 -0.00216 0.0113" rpy="0 0 0"/>
+      <geometry><box size="0.0025 0.02032 0.0025"/></geometry>
+      <material name="pivot5_black"/>
+    </visual>
+  </link>
+  <joint name="camera_link_black_vis_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_black_vis"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <!-- 1. Mount bracket -> gripper. Checked against Fusion v4: cam_roll = -90 deg puts the mount on the +Y side;
+       frame on the tool roll axis at the P15 front face (146 mm in base_link at zero pose). -->
+  <joint name="camera_mount_joint" type="fixed">
+    <parent link="gripper_base_link"/>
+    <child link="camera_mount_link"/>
+    <origin xyz="0.004 0 0" rpy="-1.57079633 0 0"/>
+  </joint>
+
+  <!-- 2. Lens front: (14.25, 8.0, 43.5) mm in the mount frame = (160.25, 43.5, 156.9) mm in base_link at zero pose (Fusion v4). -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="camera_mount_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.01425 0.008 0.0435" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 3. ROS 2 optical frame (+Z forward along lens, +X right, +Y down) -->
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.57079633 0 -1.57079633"/>
+  </joint>
+
 </robot>
